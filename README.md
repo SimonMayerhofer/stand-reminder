@@ -31,3 +31,7 @@ Requires macOS 14+ and the Xcode command line tools (`xcode-select --install`).
 This builds the app, runs a small self-test, installs it to `/Applications/StandReminder.app` and starts it.
 
 The app lives in the menu bar (standing figure icon). If the icon is hidden by a menu bar manager, open the app again from Applications to show its settings in a window.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
