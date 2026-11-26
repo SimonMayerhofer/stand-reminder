@@ -1,0 +1,15 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f3a"/><stop offset="1" stop-color="#14161c"/></linearGradient>
+<filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="28"/></filter>
+<clipPath id="tile"><rect width="160" height="160" rx="36"/></clipPath>
+</defs>
+<!-- macOS icon grid: 824px tile centered in 1024 canvas -->
+<g transform="translate(100,100) scale(5.15)">
+<rect width="160" height="160" rx="36" fill="url(#g)"/>
+<rect x="18" y="18" width="124" height="124" rx="22" fill="none" stroke="#ff8a3d" stroke-width="10" filter="url(#blur)" opacity="0.9" clip-path="url(#tile)"/>
+<rect x="18" y="18" width="124" height="124" rx="22" fill="none" stroke="#ffb070" stroke-width="3"/>
+<circle cx="80" cy="54" r="10" fill="#fff"/>
+<path d="M80 68 V102 M80 102 L68 124 M80 102 L92 124 M64 78 L80 72 L96 78" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+</svg>
