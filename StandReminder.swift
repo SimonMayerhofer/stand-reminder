@@ -215,6 +215,18 @@ struct Panel: View {
     }
 }
 
+/// Menu bar labels ignore font sizes, so the icon and its small minutes number are drawn into one template image.
+@MainActor func menuBarIcon(symbol: String, minutes: Int?) -> NSImage {
+    let r = ImageRenderer(content: HStack(spacing: 1) {
+        Image(systemName: symbol).font(.system(size: 14))
+        if let minutes { Text("\(minutes)").font(.system(size: 9, weight: .semibold)).monospacedDigit() }
+    })
+    r.scale = NSScreen.main?.backingScaleFactor ?? 2
+    let img = r.nsImage ?? NSImage()
+    img.isTemplate = true // follows light/dark menu bar
+    return img
+}
+
 /// Opening the app again (Finder, Spotlight, `open`) shows the panel in a window, in case the menu bar icon is hidden.
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var window: NSWindow?
@@ -247,7 +259,8 @@ struct StandReminderApp: App {
         MenuBarExtra {
             Panel(m: model)
         } label: {
-            Image(systemName: model.due ? "figure.walk" : "figure.stand")
+            Image(nsImage: menuBarIcon(symbol: model.due ? "figure.walk" : "figure.stand",
+                                       minutes: model.due || model.paused ? nil : model.countdown.remaining / 60 + 1))
         }
         .menuBarExtraStyle(.window)
     }
